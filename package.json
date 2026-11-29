@@ -1,0 +1,35 @@
+{
+    "name": "versionpatcher",
+    "version": "0.10.0",
+    "description": "Tool for patching versions dynamically in package/project files (csproj, package.json, etc)",
+    "main": "dist/versionpatcher.js",
+    "exports": {
+        ".": {
+            "types": "./dist/versionpatcher.d.ts",
+            "import": "./dist/versionpatcher.js"
+        }
+    },
+    "type": "module",
+    "scripts": {
+        "build": "tsc",
+        "test": "jest",
+        "typecheck": "tsc --noEmit",
+        "prepack": "pnpm build"
+    },
+    "keywords": [
+        "versionpatcher",
+        "patcher",
+        "versions"
+    ],
+    "files": [
+        "dist"
+    ],
+    "repository": {
+        "url": "git+https://github.com/justalemon/VersionPatcher.git"
+    },
+    "author": "Hannele Ruiz",
+    "license": "MIT",
+    "packageManager": "pnpm@12.23.0",
+    "devDependencies": {
+    }
+}
