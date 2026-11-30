@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "types": [
+        ],
+        "outDir": "./dist",
+        "declaration": true,
+        "target": "es2022",
+        "noImplicitAny": true,
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "declarationMap": true,
+        "sourceMap": true
+    },
+    "include": [
+        "versionpatcher.ts"
+    ],
+     "ts-node": {
+        "moduleTypes": {
+            "jest.config.ts": "cjs"
+        }
+    }
+}
