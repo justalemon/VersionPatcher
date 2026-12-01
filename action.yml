@@ -1,6 +1,6 @@
-name: Version Patcher
-author: Lemon
-description: Patches the versions on C# (csproj VS2017+), npm (package.json), Python (setup.py) and other files
+name: VersionPatcher
+author: Hannele Ruiz
+description: Dynamic Version Patcher in package/project files (csproj, package.json, etc)
 branding:
   color: purple
   icon: edit-3

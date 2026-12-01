@@ -1,28 +1,22 @@
 {
     "compilerOptions": {
-        "allowUnreachableCode": false,
-        "esModuleInterop": true,
-        "allowImportingTsExtensions": true,
-        "rewriteRelativeImportExtensions": true,
-        "module": "nodenext",
-        "moduleResolution": "nodenext",
-        "noImplicitAny": true,
-        "outDir": "./dist",
-        "rootDir": ".",
-        "strict": true,
-        "target": "es2025",
-        "declaration": true,
         "types": [
-            "jest"
-        ]
+        ],
+        "outDir": "./dist",
+        "declaration": true,
+        "target": "es2022",
+        "noImplicitAny": true,
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "declarationMap": true,
+        "sourceMap": true
     },
     "include": [
-        "*.ts"
+        "versionpatcher.ts"
     ],
-    "exclude": [
-        "node_modules",
-        "*.test.ts",
-        "lib",
-        "dist"
-    ]
+     "ts-node": {
+        "moduleTypes": {
+            "jest.config.ts": "cjs"
+        }
+    }
 }

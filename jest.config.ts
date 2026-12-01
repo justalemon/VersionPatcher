@@ -1,4 +1,7 @@
-export default {
-    preset: "ts-jest",
-    testEnvironment: "node",
-};
+import { defineConfig } from "jest";
+
+export default defineConfig({
+    transform: {
+        "\\.[jt]sx?$": "babel-jest",
+    }
+});
