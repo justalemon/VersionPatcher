@@ -66,3 +66,32 @@ export class InvalidVersionStringError extends VersionPatcherError {
         super(`Specified version string does not matches spec: ${version}`);
     }
 }
+
+/**
+ * Patches the version in a string.
+ * @param str The string to patch.
+ * @param version The version to apply.
+ * @param versionType The type of version to search and patch.
+ * @returns The patched string.
+ */
+export function patchString(str: string, version: string, versionType: VersionType): string {
+    const regExPatch = regexes[versionType];
+
+    if (!regExPatch) {
+        throw new InvalidVersionTypeError(versionType);
+    }
+
+    const regExValiidation = versionType === VersionType.setupPython || versionType === VersionType.initPython || versionType === VersionType.pyproject ? pep440RegEx : semVerRegEx;
+
+    if (!regExValiidation.test(version)) {
+        throw new InvalidVersionStringError(version);
+    }
+
+    const patched = str.replace(regExPatch, `$1${version}$3`);
+
+    if (str === patched) {
+        throw new NotFoundError();
+    }
+
+    return patched;
+}
