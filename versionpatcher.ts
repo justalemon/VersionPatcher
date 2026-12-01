@@ -30,3 +30,39 @@ const regexes = {
     // https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#version
     [VersionType.pyproject]: /(version\s=\s*["'])([0-9a-zA-z\.\-+]+)(["'])/,
 };
+
+/**
+ * The base class for all VersionPatcher Errors.
+ */
+export class VersionPatcherError extends Error {
+    constructor(message: string) {
+        super(message);
+    }
+}
+
+/**
+ * Exception raised when the specified version type is not valid.
+ */
+export class InvalidVersionTypeError extends VersionPatcherError {
+    constructor(versionType: VersionType) {
+        super(`Invalid Version Type: ${versionType}`);
+    }
+}
+
+/**
+ * Exception raised when the version that wee need to patch couldn't be found on the string.
+ */
+export class NotFoundError extends VersionPatcherError {
+    constructor() {
+        super("Unable to find version string to patch");
+    }
+}
+
+/**
+ * Exception raised when the specified version does not matches PEP440 (for pyproject.toml, __version__.py and setup.py) or Semver (for other formats).
+ */
+export class InvalidVersionStringError extends VersionPatcherError {
+    constructor(version: string) {
+        super(`Specified version string does not matches spec: ${version}`);
+    }
+}
