@@ -28,7 +28,7 @@ const regexes = {
     // https://guides.rubygems.org/specification-reference/#version
     [VersionType.gemspec]: /(\.version\s*=\s*["'])([0-9a-zA-z\.\-+]+)(["'])/,
     // https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#version
-    [VersionType.pyproject]: /(version\s=\s*["'])([0-9a-zA-z\.\-+]+)(["'])/,
+    [VersionType.pyproject]: /(version\s*=\s*["'])([0-9a-zA-z\.\-+]+)(["'])/,
 };
 
 /**
