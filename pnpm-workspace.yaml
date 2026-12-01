@@ -1,2 +1,5 @@
 allowBuilds:
   '@parcel/watcher': false
+
+overrides:
+  jest-config>@babel/core: 8.1.4
